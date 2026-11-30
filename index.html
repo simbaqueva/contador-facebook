@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f2f5">
+  <title>Perfil de demostración</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1c1e21;
+      background: #f0f2f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding-top: 56px;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      display: flex;
+      height: 56px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #e4e6eb;
+      background: #fff;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #216fdb;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #216fdb;
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .top-links {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      gap: clamp(18px, 4vw, 52px);
+      color: #606770;
+      font-size: 21px;
+    }
+
+    .top-links span { line-height: 1; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #4b4f56;
+      font-size: 13px;
+    }
+
+    .top-action {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e4e6eb;
+      font-size: 17px;
+    }
+
+    .demo-ribbon {
+      position: fixed;
+      z-index: 10;
+      top: 66px;
+      right: 14px;
+      padding: 8px 12px;
+      border: 1px solid #d5a82f;
+      border-radius: 8px;
+      background: #fff4cc;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+      color: #614600;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+
+    .page {
+      width: min(100% - 32px, 1080px);
+      margin: 16px auto 48px;
+    }
+
+    .profile-shell {
+      overflow: hidden;
+      border-radius: 0 0 12px 12px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+    }
+
+    .cover {
+      height: clamp(220px, 32vw, 360px);
+      overflow: hidden;
+      background: #cbd4df;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+
+    .profile-heading {
+      display: flex;
+      min-height: 176px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 28px 20px;
+      border-bottom: 1px solid #e4e6eb;
+    }
+
+    .identity {
+      display: flex;
+      min-width: 0;
+      align-items: flex-end;
+      gap: 17px;
+      margin-top: -60px;
+    }
+
+    .avatar {
+      width: 144px;
+      height: 144px;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: #d8dce2;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    .identity-copy {
+      min-width: 0;
+      padding-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3vw, 30px);
+      letter-spacing: -.035em;
+      line-height: 1.15;
+    }
+
+    .follower-line {
+      margin: 0;
+      color: #606770;
+      font-size: 14px;
+    }
+
+    .follower-line strong {
+      color: #1c1e21;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 8px;
+      padding-bottom: 5px;
+    }
+
+    .action {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 14px;
+      border-radius: 7px;
+      background: #e4e6eb;
+      color: #1c1e21;
+      font-size: 14px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .action.primary { background: #216fdb; color: #fff; }
+
+    .tabs {
+      display: flex;
+      min-height: 52px;
+      align-items: stretch;
+      gap: 4px;
+      padding: 0 16px;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-bottom: 3px solid transparent;
+      color: #606770;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      border-color: #216fdb;
+      color: #216fdb;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+      align-items: start;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+    }
+
+    .details, .posts { padding: 18px; }
+
+    .card-title {
+      margin: 0 0 15px;
+      font-size: 19px;
+      font-weight: 750;
+    }
+
+    .bio {
+      margin: 0 0 16px;
+      color: #35383d;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      color: #35383d;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .detail-icon {
+      width: 18px;
+      flex: 0 0 auto;
+      color: #65676b;
+      text-align: center;
+    }
+
+    .post-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .post-heading .card-title { margin: 0; }
+
+    .post {
+      padding: 15px;
+      border: 1px solid #e4e6eb;
+      border-radius: 9px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .post-avatar {
+      width: 38px;
+      height: 38px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #d8dce2;
+    }
+
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .post-time {
+      display: block;
+      margin-top: 3px;
+      color: #65676b;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .post-copy {
+      margin: 0;
+      color: #35383d;
+      font-size: 14px;
+    }
+
+    .post-image {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      margin-top: 14px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    @media (max-width: 760px) {
+      body { padding-top: 48px; }
+
+      .topbar {
+        height: 48px;
+        padding: 0 12px;
+      }
+
+      .brand { gap: 7px; font-size: 16px; }
+      .brand-mark { width: 31px; height: 31px; font-size: 18px; }
+      .top-links { display: none; }
+      .top-actions { gap: 6px; }
+      .top-action { width: 32px; height: 32px; font-size: 15px; }
+      .demo-ribbon { top: 56px; right: 8px; padding: 7px 9px; font-size: 10px; }
+      .page { width: 100%; margin: 0 auto 28px; }
+      .profile-shell { border-radius: 0; }
+      .cover { height: 235px; }
+      .cover img { object-position: center 34%; }
+
+      .profile-heading {
+        display: block;
+        min-height: 0;
+        padding: 0 16px 14px;
+      }
+
+      .identity {
+        display: block;
+        margin-top: -55px;
+      }
+
+      .avatar { width: 112px; height: 112px; margin-bottom: 9px; }
+      .identity-copy { padding: 0; }
+      h1 { margin-bottom: 5px; font-size: 23px; }
+      .follower-line { font-size: 14px; }
+      .profile-actions { display: flex; padding: 13px 0 0; }
+      .action { min-height: 38px; flex: 1; padding: 0 10px; font-size: 13px; }
+      .tabs {
+        min-height: 48px;
+        gap: 0;
+        overflow-x: auto;
+        padding: 0 6px;
+        scrollbar-width: none;
+      }
+
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { justify-content: center; padding: 0 12px; font-size: 13px; }
+      .main-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+      .card { border-radius: 0; }
+      .details, .posts { padding: 16px; }
+      .post { padding: 12px; }
+    }
+
+    @media (max-width: 370px) {
+      .top-actions .top-action:last-child { display: none; }
+      .action { padding: 0 7px; font-size: 12px; }
+      .tabs { padding: 0; }
+      .tab { padding: 0 9px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Barra de navegación de la maqueta">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>Social · Vista previa</span>
+    </div>
+    <nav class="top-links" aria-label="Secciones">
+      <span aria-hidden="true">⌂</span>
+      <span aria-hidden="true">▣</span>
+      <span aria-hidden="true">♧</span>
+      <span aria-hidden="true">◉</span>
+    </nav>
+    <div class="top-actions" aria-hidden="true">
+      <span class="top-action">⌕</span>
+      <span class="top-action">☰</span>
+      <span class="top-action">●</span>
+    </div>
+  </header>
+
+  <div class="demo-ribbon" role="note">MAQUETA · SIMULACIÓN</div>
+
+  <main class="page">
+    <section class="profile-shell" aria-label="Perfil de demostración">
+      <div class="cover">
+        <img src="foto%20portada%20facebook.jpg" alt="Portada del perfil de demostración">
+      </div>
+
+      <div class="profile-heading">
+        <div class="identity">
+          <div class="avatar">
+            <img src="foto%20perfil%20facebook.jpg" alt="Foto de perfil de Paolita Noguera">
+          </div>
+          <div class="identity-copy">
+            <h1>Paolita Noguera</h1>
+            <p class="follower-line"><strong id="follower-count">997.000</strong> seguidores · 153 seguidos</p>
+          </div>
+        </div>
+        <div class="profile-actions" aria-hidden="true">
+          <span class="action">♡ Suscribirte</span>
+          <span class="action">✉ Mensaje</span>
+          <span class="action primary">＋ Seguir</span>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Pestañas del perfil">
+        <span class="tab active">Publicaciones</span>
+        <span class="tab">Información</span>
+        <span class="tab">Reels</span>
+        <span class="tab">Fotos</span>
+        <span class="tab">Más⌄</span>
+      </nav>
+    </section>
+
+    <div class="main-grid">
+      <aside class="card details">
+        <h2 class="card-title">Detalles</h2>
+        <p class="bio">Creadora de contenido y colaboraciones publicitarias.</p>
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">▣</span>
+          <span>Perfil · Creadora digital</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">◎</span>
+          <span>Comunidad y contenido</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">♧</span>
+          <span id="detail-count">997.000 seguidores</span>
+        </div>
+      </aside>
+
+      <section class="card posts" aria-label="Publicaciones de demostración">
+        <div class="post-heading">
+          <h2 class="card-title">Publicaciones</h2>
+          <span class="action">☷ Filtros</span>
+        </div>
+        <article class="post">
+          <div class="post-author">
+            <div class="post-avatar">
+              <img src="foto%20perfil%20facebook.jpg" alt="">
+            </div>
+            <div>
+              Paolita Noguera
+              <span class="post-time">Publicación de demostración · ahora</span>
+            </div>
+          </div>
+          <p class="post-copy">Un espacio de muestra para la vista previa del perfil.</p>
+          <img class="post-image" src="foto%20portada%20facebook.jpg" alt="Imagen de muestra de la publicación">
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const INITIAL_FOLLOWERS = 997000;
+    const TARGET_FOLLOWERS = 1000000;
+    const DURATION_MS = 30000;
+    const countElement = document.getElementById("follower-count");
+    const detailCountElement = document.getElementById("detail-count");
+    const numberFormat = new Intl.NumberFormat("es-ES");
+    let startTime = null;
+
+    function animateFollowers(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / DURATION_MS, 1);
+      const value = Math.round(
+        INITIAL_FOLLOWERS + (TARGET_FOLLOWERS - INITIAL_FOLLOWERS) * progress
+      );
+      const formatted = numberFormat.format(value);
+      countElement.textContent = formatted;
+      detailCountElement.textContent = `${formatted} seguidores`;
+
+      if (progress < 1) {
+        window.setTimeout(() => requestAnimationFrame(animateFollowers), 1000);
+      }
+    }
+
+    requestAnimationFrame(animateFollowers);
+  </script>
+</body>
+</html>
