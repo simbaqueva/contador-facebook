@@ -505,7 +505,7 @@
   <script>
     const INITIAL_FOLLOWERS = 997000;
     const TARGET_FOLLOWERS = 1000000;
-    const DURATION_MS = 30000;
+    const DURATION_MS = 5000;
     const countElement = document.getElementById("follower-count");
     const detailCountElement = document.getElementById("detail-count");
     const numberFormat = new Intl.NumberFormat("es-ES");
@@ -522,7 +522,7 @@
       detailCountElement.textContent = `${formatted} seguidores`;
 
       if (progress < 1) {
-        window.setTimeout(() => requestAnimationFrame(animateFollowers), 1000);
+        requestAnimationFrame(animateFollowers);
       }
     }
 
